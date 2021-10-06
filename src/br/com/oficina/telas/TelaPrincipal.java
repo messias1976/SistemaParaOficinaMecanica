@@ -38,7 +38,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
         Menu = new javax.swing.JMenuBar();
         menCad = new javax.swing.JMenu();
         menuCadCli = new javax.swing.JMenuItem();
-        menuCadVei = new javax.swing.JMenuItem();
+        menuCadEstoque = new javax.swing.JMenuItem();
         menCadUsu = new javax.swing.JMenuItem();
         menuCadOs = new javax.swing.JMenuItem();
         menRel = new javax.swing.JMenu();
@@ -51,7 +51,6 @@ public class TelaPrincipal extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Sistema para Oficinas");
-        setPreferredSize(new java.awt.Dimension(1024, 600));
         setResizable(false);
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowActivated(java.awt.event.WindowEvent evt) {
@@ -70,7 +69,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
         );
         desktopLayout.setVerticalGroup(
             desktopLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGap(0, 548, Short.MAX_VALUE)
         );
 
         lblData.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
@@ -98,9 +97,19 @@ public class TelaPrincipal extends javax.swing.JFrame {
         });
         menCad.add(menuCadCli);
 
-        menuCadVei.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_V, java.awt.event.InputEvent.ALT_MASK));
-        menuCadVei.setText("Veículo");
-        menCad.add(menuCadVei);
+        menuCadEstoque.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_V, java.awt.event.InputEvent.ALT_MASK));
+        menuCadEstoque.setText("Estóque");
+        menuCadEstoque.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                menuCadEstoqueActionPerformed(evt);
+            }
+        });
+        menuCadEstoque.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                menuCadEstoqueKeyReleased(evt);
+            }
+        });
+        menCad.add(menuCadEstoque);
 
         menCadUsu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_U, java.awt.event.InputEvent.ALT_MASK));
         menCadUsu.setText("Usuários");
@@ -169,7 +178,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(desktop, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(desktop, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -195,7 +204,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGap(28, 28, 28)
                         .addComponent(lblUsuario)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 137, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(lblData)
                         .addGap(125, 125, 125)
                         .addComponent(jLabel1)
@@ -215,7 +224,10 @@ public class TelaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_menuCadCliActionPerformed
 
     private void menuCadOsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuCadOsActionPerformed
-        // TODO add your handling code here:
+        // chamando a tele os
+            TelaOs os = new TelaOs();
+            os.setVisible(true);
+            desktop.add(os);
     }//GEN-LAST:event_menuCadOsActionPerformed
 
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
@@ -245,6 +257,16 @@ public class TelaPrincipal extends javax.swing.JFrame {
         usuarios.setVisible(true);
         desktop.add(usuarios);
     }//GEN-LAST:event_menCadUsuActionPerformed
+
+    private void menuCadEstoqueKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_menuCadEstoqueKeyReleased
+        // TODO add your handling code here:
+       
+    }//GEN-LAST:event_menuCadEstoqueKeyReleased
+
+    private void menuCadEstoqueActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuCadEstoqueActionPerformed
+        // TODO add your handling code here:
+     
+    }//GEN-LAST:event_menuCadEstoqueActionPerformed
 
     /**
      * @param args the command line arguments
@@ -297,7 +319,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem menRelPec;
     private javax.swing.JMenuItem menRelSer;
     private javax.swing.JMenuItem menuCadCli;
+    private javax.swing.JMenuItem menuCadEstoque;
     private javax.swing.JMenuItem menuCadOs;
-    private javax.swing.JMenuItem menuCadVei;
     // End of variables declaration//GEN-END:variables
 }

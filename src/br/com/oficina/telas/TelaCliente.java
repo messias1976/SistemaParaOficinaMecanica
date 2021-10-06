@@ -12,6 +12,7 @@ package br.com.oficina.telas;
 import java.sql.*;
 import br.com.oficina.dal.ModuloConexao;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 //a linha abaixo importa recurso da biblioteca rs2xml.jar
 import net.proteanit.sql.DbUtils;
 
@@ -53,10 +54,7 @@ public class TelaCliente extends javax.swing.JInternalFrame {
                 //System.out.println(adicionado);
                 if (adicionado > 0) {
                     JOptionPane.showMessageDialog(null, "Cliente Cadastrado com sucesso");
-                    txtCliNome.setText(null);
-                    txtCliEndereco.setText(null);
-                    txtCliTel.setText(null);
-                    txtCliEmail.setText(null);
+                    limpar();
                 }
 
             }
@@ -87,7 +85,7 @@ public class TelaCliente extends javax.swing.JInternalFrame {
 
     public void setar_campos() {
         int setar = tblClientes.getSelectedRow();
-        txtCliente.setText(tblClientes.getModel().getValueAt(setar, 0).toString());
+        txtIdCliente.setText(tblClientes.getModel().getValueAt(setar, 0).toString());
         txtCliNome.setText(tblClientes.getModel().getValueAt(setar, 1).toString());
         txtCliEndereco.setText(tblClientes.getModel().getValueAt(setar, 2).toString());
         txtCliTel.setText(tblClientes.getModel().getValueAt(setar, 3).toString());
@@ -107,7 +105,7 @@ public class TelaCliente extends javax.swing.JInternalFrame {
             pst.setString(3, txtCliTel.getText());
             pst.setString(4, txtCliEmail.getText());
 
-            pst.setString(5, txtCliente.getText());
+            pst.setString(5, txtIdCliente.getText());
 
             if ((txtCliNome.getText().isEmpty()) || (txtCliTel.getText().isEmpty())) {
                 JOptionPane.showMessageDialog(null, "Preencha todos campos obrigatórios");
@@ -121,12 +119,9 @@ public class TelaCliente extends javax.swing.JInternalFrame {
                 //System.out.println(adicionado);
                 if (adicionado > 0) {
                     JOptionPane.showMessageDialog(null, "Dados do Cliente alterado com sucesso");
-                    txtCliNome.setText(null);
-                    txtCliEndereco.setText(null);
-                    txtCliTel.setText(null);
-                    txtCliEmail.setText(null);
+                    limpar();
                     //abilitar o botão adicionar
-                     btnAdicionar.setEnabled(true);                    
+                    btnAdicionar.setEnabled(true);
 
                 }
 
@@ -136,30 +131,37 @@ public class TelaCliente extends javax.swing.JInternalFrame {
             JOptionPane.showMessageDialog(null, e);
         }
     }
-    
+
     private void remover() {
         // a estrutura abaixo confirma a remoção do Clientes
-        int confirma= JOptionPane.showConfirmDialog(null, "Tem certeza que deseja remover este Cliente","Atenção", JOptionPane.YES_NO_OPTION);
-        if(confirma==JOptionPane.YES_OPTION){
-            String sql="delete from tbclientes where idcli=?";
+        int confirma = JOptionPane.showConfirmDialog(null, "Tem certeza que deseja remover este Cliente", "Atenção", JOptionPane.YES_NO_OPTION);
+        if (confirma == JOptionPane.YES_OPTION) {
+            String sql = "delete from tbclientes where idcli=?";
             try {
-                pst=conexao.prepareStatement(sql);
-                pst.setString(1,txtCliente.getText());
+                pst = conexao.prepareStatement(sql);
+                pst.setString(1, txtIdCliente.getText());
                 int apagado = pst.executeUpdate();
-                if(apagado > 0 ){
+                if (apagado > 0) {
                     JOptionPane.showMessageDialog(null, "Cliente Removido com sucesso");
-                    txtCliente.setText(null);
-                    txtCliNome.setText(null);
-                    txtCliEndereco.setText(null);
-                    txtCliTel.setText(null);
-                    txtCliEmail.setText(null);
-                    btnAdicionar.setEnabled(true);  
-                    
+                   limpar();
+                    btnAdicionar.setEnabled(true);
+
                 }
             } catch (Exception e) {
                 JOptionPane.showMessageDialog(null, e);
             }
         }
+    }
+
+    //metodo para limpar os campos da tabela
+    private void limpar() {
+        txtCliPesquisar.setText(null);
+        txtIdCliente.setText(null);
+        txtCliNome.setText(null);
+        txtCliEndereco.setText(null);
+        txtCliTel.setText(null);
+        txtCliEmail.setText(null);
+        ((DefaultTableModel)tblClientes.getModel()).setNumRows(0);
     }
 
     /**
@@ -190,11 +192,16 @@ public class TelaCliente extends javax.swing.JInternalFrame {
         btnAdicionar = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
-        txtCliente = new javax.swing.JTextField();
+        txtIdCliente = new javax.swing.JTextField();
         idCliente = new javax.swing.JLabel();
 
-        setMaximumSize(new java.awt.Dimension(670, 600));
-        setPreferredSize(new java.awt.Dimension(670, 600));
+        setClosable(true);
+        setIconifiable(true);
+        setMaximizable(true);
+        setTitle("CLientes");
+        setToolTipText("");
+        setMaximumSize(new java.awt.Dimension(670, 570));
+        setPreferredSize(new java.awt.Dimension(670, 570));
 
         jLabel1.setText("*Campos Obrigatórios");
 
@@ -266,7 +273,7 @@ public class TelaCliente extends javax.swing.JInternalFrame {
             }
         });
 
-        txtCliente.setEnabled(false);
+        txtIdCliente.setEnabled(false);
 
         idCliente.setText("ID Cliente");
 
@@ -325,12 +332,11 @@ public class TelaCliente extends javax.swing.JInternalFrame {
                                         .addComponent(jButton3)
                                         .addGap(114, 114, 114)
                                         .addComponent(jButton4))))
-                            .addComponent(txtCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtIdCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtCliNome, javax.swing.GroupLayout.PREFERRED_SIZE, 355, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtCliEndereco, javax.swing.GroupLayout.PREFERRED_SIZE, 405, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addContainerGap(77, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(txtCliEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 416, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(65, 65, 65))))
         );
@@ -346,7 +352,7 @@ public class TelaCliente extends javax.swing.JInternalFrame {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(txtCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtIdCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(idCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -427,6 +433,6 @@ public class TelaCliente extends javax.swing.JInternalFrame {
     private javax.swing.JTextField txtCliNome;
     private javax.swing.JTextField txtCliPesquisar;
     private javax.swing.JTextField txtCliTel;
-    private javax.swing.JTextField txtCliente;
+    private javax.swing.JTextField txtIdCliente;
     // End of variables declaration//GEN-END:variables
 }

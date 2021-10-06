@@ -74,7 +74,7 @@ public class TelaSobre extends javax.swing.JFrame {
                 .addContainerGap(298, Short.MAX_VALUE))
         );
 
-        pack();
+        setSize(new java.awt.Dimension(767, 725));
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
