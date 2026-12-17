@@ -59,7 +59,7 @@ public class TelaOs extends javax.swing.JInternalFrame {
 
     private void emitir_os() {
 
-        String sql = "insert into tbos (tipo,situacao,veiculo,defeito,serviço,mecanico,valor,idcli) values (?,?,?,?,?,?,?,?) ";
+        String sql = "insert into tbos (tipo,situacao,veiculo,defeito,servico,mecanico,valor,idcli) values (?,?,?,?,?,?,?,?) ";
         try {
             pst = conexao.prepareStatement(sql);
             pst.setString(1, tipo);
@@ -102,10 +102,14 @@ public class TelaOs extends javax.swing.JInternalFrame {
     private void pesquisar_os() {
 
         String num_os = JOptionPane.showInputDialog("Numero da Os");
-        String sql = "select os, date_format(data_os,'%d/%d/%Y - %H:%i'),tipo,situacao,veiculo,defito,serviço,mecanico,valor,idcli from tbos where os= " + num_os;
+        if (num_os == null || num_os.trim().isEmpty()) {
+            return;
+        }
+        String sql = "select os, date_format(data_os,'%d/%m/%Y - %H:%i'),tipo,situacao,veiculo,defeito,servico,mecanico,valor,idcli from tbos where os=?";
 
         try {
             pst = conexao.prepareStatement(sql);
+            pst.setString(1, num_os.trim());
             rs = pst.executeQuery();
             if (rs.next()) {
                 txtOs.setText(rs.getString(1));
@@ -153,7 +157,7 @@ public class TelaOs extends javax.swing.JInternalFrame {
 
     //METODO PARA ALTERAR UMA OS
     private void alterar_os() {
-        String sql = "update tbos set tipo=?,situacao=?, veiculo=?, defeito=?, serviço=?, mecanico=?, valor=? where os=?";
+        String sql = "update tbos set tipo=?,situacao=?, veiculo=?, defeito=?, servico=?, mecanico=?, valor=? where os=?";
 
         try {
             pst = conexao.prepareStatement(sql);

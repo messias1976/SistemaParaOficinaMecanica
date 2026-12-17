@@ -88,8 +88,6 @@ public class TelaUsuarios extends javax.swing.JInternalFrame {
                 }
 
             }
-
-            pst.executeUpdate();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e);
         }
@@ -221,7 +219,7 @@ public class TelaUsuarios extends javax.swing.JInternalFrame {
             }
         });
 
-        cboUsuPer.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "adimin", "user" }));
+        cboUsuPer.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "admin", "user" }));
 
         jLabel6.setText("Fone");
 
